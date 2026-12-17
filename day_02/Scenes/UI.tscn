@@ -1,0 +1,126 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Hud.cs" id="1"]
+[ext_resource type="Texture2D" path="res://art/items/progress_transparent.svg" id="2_wunin"]
+[ext_resource type="Texture2D" path="res://art/items/progress_red.svg" id="3_j04uc"]
+[ext_resource type="Texture2D" path="res://art/items/progress_blue.svg" id="4_vqx31"]
+[ext_resource type="Texture2D" path="res://art/items/coin.svg" id="5_b1goy"]
+[ext_resource type="Texture2D" path="res://art/items/left.svg" id="6_n04ve"]
+[ext_resource type="Texture2D" path="res://art/items/right.svg" id="7_wi7yl"]
+[ext_resource type="Texture2D" path="res://art/items/up.svg" id="8_5q4fb"]
+[ext_resource type="Texture2D" path="res://art/items/down.svg" id="9_mqm5i"]
+
+[node name="UI" type="Control" node_paths=PackedStringArray("_healthBar", "_shieldBar", "_healthLabel", "_shieldLabel", "_coinLabel")]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("1")
+_healthBar = NodePath("CanvasLayer/HP_DP/health_bar")
+_shieldBar = NodePath("CanvasLayer/HP_DP/shield_bar")
+_healthLabel = NodePath("CanvasLayer/HP_DP/health_label")
+_shieldLabel = NodePath("CanvasLayer/HP_DP/shield_label")
+_coinLabel = NodePath("CanvasLayer/Items/Labels/coin")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="@ColorRect@4" type="ColorRect" parent="CanvasLayer"]
+offset_right = 1280.0
+offset_bottom = 110.0
+mouse_filter = 2
+color = Color(0.06, 0.09, 0.15, 0.94)
+
+[node name="HP_DP" type="HBoxContainer" parent="CanvasLayer"]
+offset_left = 24.0
+offset_top = 16.0
+offset_right = 24.0
+offset_bottom = 16.0
+
+[node name="health_bar" type="TextureProgressBar" parent="CanvasLayer/HP_DP"]
+custom_minimum_size = Vector2(32, 64)
+layout_mode = 2
+fill_mode = 3
+texture_under = ExtResource("2_wunin")
+texture_over = ExtResource("2_wunin")
+texture_progress = ExtResource("3_j04uc")
+
+[node name="health_label" type="Label" parent="CanvasLayer/HP_DP"]
+custom_minimum_size = Vector2(90, 64)
+layout_mode = 2
+vertical_alignment = 1
+
+[node name="shield_bar" type="TextureProgressBar" parent="CanvasLayer/HP_DP"]
+custom_minimum_size = Vector2(32, 64)
+layout_mode = 2
+fill_mode = 3
+texture_under = ExtResource("2_wunin")
+texture_over = ExtResource("2_wunin")
+texture_progress = ExtResource("4_vqx31")
+
+[node name="shield_label" type="Label" parent="CanvasLayer/HP_DP"]
+custom_minimum_size = Vector2(75, 64)
+layout_mode = 2
+vertical_alignment = 1
+
+[node name="Items" type="HBoxContainer" parent="CanvasLayer"]
+offset_left = 380.0
+offset_top = 25.0
+offset_right = 380.0
+offset_bottom = 25.0
+
+[node name="Logos" type="VBoxContainer" parent="CanvasLayer/Items"]
+layout_mode = 2
+
+[node name="coin" type="TextureRect" parent="CanvasLayer/Items/Logos"]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("5_b1goy")
+
+[node name="Labels" type="VBoxContainer" parent="CanvasLayer/Items"]
+layout_mode = 2
+
+[node name="coin" type="Label" parent="CanvasLayer/Items/Labels"]
+layout_mode = 2
+
+[node name="@Label@5" type="Label" parent="CanvasLayer"]
+offset_left = 25.0
+offset_top = 82.0
+offset_right = 25.0
+offset_bottom = 82.0
+text = "Collect items, avoid spikes and guards. Arrow keys to move."
+
+[node name="Buttons" type="Node2D" parent="CanvasLayer"]
+
+[node name="leftArrow" type="TouchScreenButton" parent="CanvasLayer/Buttons"]
+position = Vector2(1070, 625)
+scale = Vector2(1.6, 1.6)
+texture_normal = ExtResource("6_n04ve")
+texture_pressed = ExtResource("6_n04ve")
+passby_press = true
+action = "ui_left"
+
+[node name="rightArrow" type="TouchScreenButton" parent="CanvasLayer/Buttons"]
+position = Vector2(1150, 625)
+scale = Vector2(1.6, 1.6)
+texture_normal = ExtResource("7_wi7yl")
+texture_pressed = ExtResource("7_wi7yl")
+passby_press = true
+action = "ui_right"
+
+[node name="upArrow" type="TouchScreenButton" parent="CanvasLayer/Buttons"]
+position = Vector2(35, 590)
+scale = Vector2(1.6, 1.6)
+texture_normal = ExtResource("8_5q4fb")
+texture_pressed = ExtResource("8_5q4fb")
+passby_press = true
+action = "ui_up"
+
+[node name="downArrow" type="TouchScreenButton" parent="CanvasLayer/Buttons"]
+position = Vector2(115, 625)
+scale = Vector2(1.6, 1.6)
+texture_normal = ExtResource("9_mqm5i")
+texture_pressed = ExtResource("9_mqm5i")
+passby_press = true
+action = "ui_down"
