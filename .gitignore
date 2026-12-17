@@ -2,3 +2,5 @@
 .DS_Store
 /build/
 **/evidence/
+
+**/build/output/
