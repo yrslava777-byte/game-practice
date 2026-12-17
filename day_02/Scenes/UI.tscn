@@ -1,14 +1,14 @@
 [gd_scene load_steps=10 format=3]
 
 [ext_resource type="Script" path="res://Scripts/Hud.cs" id="1"]
-[ext_resource type="Texture2D" path="res://art/items/progress_transparent.svg" id="2_wunin"]
-[ext_resource type="Texture2D" path="res://art/items/progress_red.svg" id="3_j04uc"]
-[ext_resource type="Texture2D" path="res://art/items/progress_blue.svg" id="4_vqx31"]
-[ext_resource type="Texture2D" path="res://art/items/coin.svg" id="5_b1goy"]
-[ext_resource type="Texture2D" path="res://art/items/left.svg" id="6_n04ve"]
-[ext_resource type="Texture2D" path="res://art/items/right.svg" id="7_wi7yl"]
-[ext_resource type="Texture2D" path="res://art/items/up.svg" id="8_5q4fb"]
-[ext_resource type="Texture2D" path="res://art/items/down.svg" id="9_mqm5i"]
+[ext_resource type="Texture2D" path="res://Картинки/items/progress_transparent.svg" id="2_wunin"]
+[ext_resource type="Texture2D" path="res://Картинки/items/progress_red.svg" id="3_j04uc"]
+[ext_resource type="Texture2D" path="res://Картинки/items/progress_blue.svg" id="4_vqx31"]
+[ext_resource type="Texture2D" path="res://Картинки/items/coin.svg" id="5_b1goy"]
+[ext_resource type="Texture2D" path="res://Картинки/items/left.svg" id="6_n04ve"]
+[ext_resource type="Texture2D" path="res://Картинки/items/right.svg" id="7_wi7yl"]
+[ext_resource type="Texture2D" path="res://Картинки/items/up.svg" id="8_5q4fb"]
+[ext_resource type="Texture2D" path="res://Картинки/items/down.svg" id="9_mqm5i"]
 
 [node name="UI" type="Control" node_paths=PackedStringArray("_healthBar", "_shieldBar", "_healthLabel", "_shieldLabel", "_coinLabel")]
 process_mode = 3
