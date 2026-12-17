@@ -13,3 +13,12 @@
 | [audio](project/audio/) | Звуки и музыка |
 | [fonts](project/fonts/) | Шрифты |
 | [build](build/) | Инструкция и команда для сборки |
+
+## Готовые сборки
+
+| Система | Скачать | Как запустить |
+| --- | --- | --- |
+| Windows x86-64 | [ZIP](https://github.com/yrslava777-byte/game-practice/releases/download/builds-01-02/day_01-windows-x86_64.zip) | Откройте `DodgeTheCreeps.exe` |
+| Linux x86-64 | [ZIP](https://github.com/yrslava777-byte/game-practice/releases/download/builds-01-02/day_01-linux-x86_64.zip) | Запустите `./DodgeTheCreeps.x86_64` из распакованной папки |
+
+Распакуйте архив целиком и оставьте все файлы в одной папке. Для запуска Godot и .NET SDK устанавливать не нужно. Если в Linux у файла нет права на запуск, выполните `chmod +x DodgeTheCreeps.x86_64`.
