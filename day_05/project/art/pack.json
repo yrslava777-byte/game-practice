@@ -1,0 +1,7 @@
+{
+  "filterMin": "Nearest",
+  "filterMag": "Nearest",
+  "duplicatePadding": true,
+  "stripWhitespaceX": false,
+  "stripWhitespaceY": false
+}

@@ -1,0 +1,19 @@
+{
+  "com.badlogic.gdx.graphics.Color": {
+    "light": { "r": 0.94, "g": 0.94, "b": 1, "a": 1 },
+    "warm": { "r": 1, "g": 0.82, "b": 0.54, "a": 1 }
+  },
+  "com.badlogic.gdx.scenes.scene2d.ui.Label$LabelStyle": {
+    "default": { "font": "body", "fontColor": "light" },
+    "title": { "font": "heading", "fontColor": "warm" }
+  },
+  "com.badlogic.gdx.scenes.scene2d.ui.TextButton$TextButtonStyle": {
+    "default": {
+      "font": "body", "fontColor": "light",
+      "up": "button", "over": "hover", "down": "pressed"
+    }
+  },
+  "com.badlogic.gdx.scenes.scene2d.ui.ProgressBar$ProgressBarStyle": {
+    "default-horizontal": { "background": "bar", "knobBefore": "fill" }
+  }
+}
