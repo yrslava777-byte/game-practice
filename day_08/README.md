@@ -10,7 +10,8 @@
 | --- | --- |
 | [project](project/) | Проект Godot и код GDScript |
 | [BUILD.md](BUILD.md) | Инструкция по запуску и сборке |
-| [report.md](report.md) | Журнал лабораторных и результаты проверок |
+| [report](report/) | Журнал лабораторных и результаты проверок |
+| [screenshots](screenshots/) | Скриншот игры и графики замеров |
 
 ## Готовые сборки
 
@@ -20,4 +21,4 @@
 | Linux x64 | [Скачать ZIP](https://github.com/yrslava777-byte/game-practice/releases/download/builds-08/CatParty-Linux-x64.zip) |
 | macOS | [Скачать ZIP](https://github.com/yrslava777-byte/game-practice/releases/download/builds-08/CatParty-macOS.zip) |
 
-![Кошачья вечеринка в игре](preview.png)
+![Кошачья вечеринка в игре](screenshots/preview.png)
