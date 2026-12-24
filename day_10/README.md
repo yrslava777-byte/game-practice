@@ -20,6 +20,4 @@
 | CoinQuest | [Сборки пятого дня](https://github.com/yrslava777-byte/game-practice/releases/tag/builds-05) |
 | RobloxQuest | [Играть в Roblox](https://www.roblox.com/games/125603208839345/Untitled-Experience) |
 
-Запуск на чистом Windows/Linux-компьютере пока не проверен. Доступ Roblox подтверждён как Public 16+ в Creator Dashboard, публичная страница отвечает без cookies владельца. Проверка чужим аккаунтом не проводилась. Unreal заменён проектом Godot по согласованию.
-
 ![Кошачья вечеринка](screenshots/preview.png)
