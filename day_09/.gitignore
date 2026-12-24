@@ -1,0 +1,7 @@
+.godot/
+build/
+Binaries/
+Intermediate/
+Saved/
+.DS_Store
+*.lock

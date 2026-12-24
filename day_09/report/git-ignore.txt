@@ -1,0 +1,1 @@
+day_09/.gitignore:2:build/	day_09/build/check.tmp
