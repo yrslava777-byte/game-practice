@@ -1,0 +1,10 @@
+Manifest-Version: 1.0
+Main-Class: ru.practice.coinquest.lwjgl3.Lwjgl3Launcher
+Enable-Native-Access: ALL-UNNAMED
+Multi-Release: true
+Add-Exports: java.base/jdk.internal.misc
+
+
+Class files: 3825
+libGDX dependencies present: True
+Это проверка состава JAR, не проверка запуска.

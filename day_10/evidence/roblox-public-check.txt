@@ -1,0 +1,4 @@
+Creator Dashboard: Public selected; Playtesters and friends unchecked. Audience: players ages 16+.
+Anonymous games API: name=Untitled Experience rootPlaceId=125603208839345 id=10792666888.
+Anonymous page: HTTP 200, 93407 bytes.
+Save test: 0/0 -> coin picked -> 10/1 -> Leave -> rejoin -> 10/1 at time 1.

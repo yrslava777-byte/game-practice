@@ -1,0 +1,15 @@
+Godot Engine v4.5.stable.mono.official.876b29033 - https://godotengine.org
+
+VECTOR [230.00048828125, 229.999603271484]
+CAMERA fps=30 x=99.9664535522461
+CAMERA fps=144 x=99.9664688110352
+STATE [1, 2, 0]
+POOL 10 seconds: peak=24 skipped=330
+OBSERVER disconnected and reattached: one HUD event and one sound
+BALANCE speed=230.0 seconds=1.0
+BALANCE speed=184.0 seconds=1.25
+BALANCE speed=276.0 seconds=0.83333333333333
+BALANCE speed=184.0 seconds=1.25
+PLAYTEST result=WON time=3.74999999999999 move_ticks=225 shots=23 pickups=3
+PLAYTEST result=LOST time=35.0066666666667 move_ticks=225 shots=23 pickups=3
+VERIFY PASS: win and timeout
