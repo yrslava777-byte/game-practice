@@ -1,0 +1,99 @@
+<?xml version='1.0' encoding='utf-8'?>
+<roblox version="4"><Item class="Workspace" referent="RBX1"><Properties><string name="Name">Workspace</string></Properties><Item class="Part" referent="RBX2"><Properties><string name="Name">DashPracticeFloor</string><bool name="Anchored">true</bool><Vector3 name="size"><X>160</X><Y>1</Y><Z>160</Z></Vector3><CoordinateFrame name="CFrame"><X>0</X><Y>0</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame></Properties></Item><Item class="SpawnLocation" referent="RBX3"><Properties><string name="Name">SpawnLocation</string><bool name="Anchored">true</bool><Vector3 name="size"><X>6</X><Y>1</Y><Z>6</Z></Vector3><CoordinateFrame name="CFrame"><X>0</X><Y>1</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame></Properties></Item></Item><Item class="ReplicatedStorage" referent="RBX4"><Properties><string name="Name">ReplicatedStorage</string></Properties><Item class="RemoteEvent" referent="RBX5"><Properties><string name="Name">RequestDash</string></Properties></Item></Item><Item class="ServerScriptService" referent="RBX6"><Properties><string name="Name">ServerScriptService</string></Properties><Item class="Script" referent="RBX7"><Properties><string name="Name">DashServer</string><ProtectedString name="Source">local Players = game:GetService("Players")
+local remote = game:GetService("ReplicatedStorage"):WaitForChild("RequestDash")
+local lastDash = {}
+
+Players.PlayerRemoving:Connect(function(player)
+    lastDash[player.UserId] = nil
+end)
+
+local function deny(player, reason)
+    print("DASH REJECT", player.UserId, reason)
+    remote:FireClient(player, false, reason)
+end
+
+remote.OnServerEvent:Connect(function(player, ...)
+    if select("#", ...) ~= 0 then
+        deny(player, "arguments")
+        return
+    end
+    local character = player.Character
+    local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+    local root = character and character:FindFirstChild("HumanoidRootPart")
+    if not humanoid or not root or humanoid.Health &lt;= 0 then
+        deny(player, "character")
+        return
+    end
+    local params = RaycastParams.new()
+    params.FilterType = Enum.RaycastFilterType.Exclude
+    params.FilterDescendantsInstances = {character}
+    local ground = workspace:Raycast(root.Position,
+        Vector3.new(0, -(humanoid.HipHeight + root.Size.Y / 2 + 1), 0), params)
+    if root.Anchored or not ground or humanoid.Sit then
+        deny(player, "ground")
+        return
+    end
+    local now = os.clock()
+    if lastDash[player.UserId] and now - lastDash[player.UserId] &lt; 1 then
+        deny(player, "cooldown")
+        return
+    end
+    local direction = Vector3.new(root.CFrame.LookVector.X, 0, root.CFrame.LookVector.Z)
+    if direction.Magnitude &lt; 0.1 then
+        deny(player, "direction")
+        return
+    end
+    lastDash[player.UserId] = now
+    root.AssemblyLinearVelocity = direction.Unit * 65
+        + Vector3.new(0, root.AssemblyLinearVelocity.Y, 0)
+    remote:FireClient(player, true, "dash_started")
+    print("DASH ACCEPT", player.UserId)
+end)
+</ProtectedString></Properties></Item></Item><Item class="StarterPlayer" referent="RBX8"><Properties><string name="Name">StarterPlayer</string></Properties><Item class="StarterPlayerScripts" referent="RBX9"><Properties><string name="Name">StarterPlayerScripts</string></Properties><Item class="LocalScript" referent="RBX10"><Properties><string name="Name">DashClient</string><ProtectedString name="Source">local Players = game:GetService("Players")
+local Input = game:GetService("UserInputService")
+local TweenService = game:GetService("TweenService")
+local remote = game:GetService("ReplicatedStorage"):WaitForChild("RequestDash")
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "DashHint"
+gui.ResetOnSpawn = false
+gui.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
+local hint = Instance.new("TextLabel")
+hint.Size = UDim2.fromOffset(300, 34)
+hint.Position = UDim2.new(0.5, -150, 1, -110)
+hint.Text = "Q — рывок (пауза 1 секунда)"
+hint.TextScaled = true
+hint.TextColor3 = Color3.new(1, 1, 1)
+hint.BackgroundColor3 = Color3.fromRGB(125, 68, 155)
+hint.Parent = gui
+
+Input.InputBegan:Connect(function(key, processed)
+    if not processed and key.KeyCode == Enum.KeyCode.Q then
+        remote:FireServer()
+    end
+end)
+
+remote.OnClientEvent:Connect(function(accepted, reason)
+    print("DASH CLIENT", Players.LocalPlayer.UserId, accepted, reason)
+    hint.Text = accepted and "Рывок!" or ("Рывок недоступен: " .. reason)
+    if accepted then
+        hint.BackgroundColor3 = Color3.fromRGB(255, 151, 204)
+        TweenService:Create(hint, TweenInfo.new(0.4), {
+            BackgroundColor3 = Color3.fromRGB(125, 68, 155)
+        }):Play()
+    end
+end)
+
+if workspace:GetAttribute("RunDashChecks") then
+    local character = Players.LocalPlayer.Character or Players.LocalPlayer.CharacterAdded:Wait()
+    local humanoid = character:WaitForChild("Humanoid")
+    local deadline = os.clock() + 40
+    repeat task.wait(0.2) until humanoid.FloorMaterial ~= Enum.Material.Air or os.clock() &gt; deadline
+    task.wait(2)
+    remote:FireServer()
+    remote:FireServer()
+    remote:FireServer({userId = 1, power = 999})
+    task.wait(1.2)
+    remote:FireServer()
+end
+</ProtectedString></Properties></Item></Item></Item></roblox>
